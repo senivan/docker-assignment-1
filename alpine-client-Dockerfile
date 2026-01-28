@@ -1,0 +1,10 @@
+FROM alpine:latest
+
+RUN apk update && apk add netcat-openbsd
+WORKDIR /home/ivansen/docker-assignment
+COPY client_script.sh /client_script.sh
+
+RUN chmod +x /client_script.sh
+
+EXPOSE 1234
+CMD ["sh", "/client_script.sh"]

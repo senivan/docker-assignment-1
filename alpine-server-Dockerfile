@@ -1,0 +1,9 @@
+FROM alpine:latest
+
+RUN apk update && apk add netcat-openbsd
+WORKDIR /
+COPY server_script.sh /server_script.sh
+RUN chmod +x /server_script.sh
+
+EXPOSE 1234
+CMD ["sh", "/server_script.sh"]
